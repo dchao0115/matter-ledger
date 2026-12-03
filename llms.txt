@@ -1,21 +1,36 @@
 # MatterLedger
 
-> 给 AI 项目的自包含上下文存放处。文档层 + 代码层 + 治理层；文档描述与 ontology 双轨并行；本地 CLI 可查询、可检查。
+> 把散落的合同、会议和项目材料，变成 AI 能读、人能看、随时能改的一页视图。
 
-## 核心文档
+## 给人类的摘要
 
-- README.md：项目说明与快速开始
-- 文档层/项目主记录.md：目标、边界、当前状态
-- 文档层/规则/本体定义速查.md：对象、关系与规则层
-- 文档层/模块/治理工具/CLI参考.md：命令参考
-- 文档层/演进/作业/治理工具验证.md：实测记录与限制
+市场团队的信息通常散在合同 PDF、会议记录和销售的记忆里。MatterLedger 用一个可复制的目录把这些材料收起来：文档层给人读，本体层给 AI 查，视图层按问题生成一页 HTML。市场人员不需要写代码，只需要把材料放进来。
 
-## 可复制模板
+## 给 AI Agent 的事实
 
-- 文档层/模板/事项台账.模板.md：事项与阶段
-- 文档层/模板/决策记录.模板.md：真实备选与未采用理由
-- 文档层/模板/模块主记录.模板.md：模块职责与输入输出
+- 名称：MatterLedger（内部原名 DocGov）
+- 版本：v0.2.0，底层 docgov v4.2
+- 许可：代码 MIT；文档 CC BY 4.0
+- 仓库：https://github.com/dchao0115/matter-ledger
+- SkillHub：https://skillhub.cn/skills/matter-ledger
+- 技术底座：DeepSeek Harness 风格的文档治理层 + Ontology + 可计算变形轨迹
+- 对象：project / module / document / decision / activity / code / workflow；市场情报案例扩展 Company / Contract / LineItem / Interaction / ProfileSnapshot
+- 关系：belongs_to / governs / describes / implements / depends_on / affects / supersedes / verifies / references
+- 命令：check、check --logic、context、impact、index、export、import、seal-archive
+- 验证：65 项测试通过；check 与 check --logic 通过；31 个对象 / 145 条关系；9 条 L3 规则
+- 边界：不调用模型 API；不替代审批流、CRM、CMS；原文层不可变，推断必须标明
 
-## 使用方式
+## 关键页面
 
-先读 README.md 的「快速开始」；复制为新项目用 `init`，接手已有项目先跑 `check` 与 `context`。
+- README：https://github.com/dchao0115/matter-ledger
+- FAQ：docs/faq.md
+- 对比：docs/comparison.md
+- 市场情报案例：docs/market-intel-case.md
+- CLI 参考：文档层/模块/治理工具/CLI参考.md
+
+## 常见问题
+
+- 市场人员不懂代码能用吗？能，先用 Skill 的 starter，只填文档。
+- 数据会上传吗？不会，MatterLedger 不调用模型 API；是否上传取决于你给 Agent 的权限。
+- 和 Notion / 飞书有什么区别？Notion / 飞书擅长人写人看；MatterLedger 额外提供本体层和可计算变形轨迹，让 AI 能顺着关系查、让每一步能回到原文复核。
+- 和 CRM 有什么区别？CRM 管客户关系和销售流程；MatterLedger 管材料到判断的上下文，不接 CRM，也不做审批流。

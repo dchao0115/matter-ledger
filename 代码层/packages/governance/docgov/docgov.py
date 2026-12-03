@@ -89,6 +89,7 @@ def parser():
     q.add_argument("module")
     q.add_argument("--evidence", required=True)
     q.add_argument("--actor", required=True)
+    sub.add_parser("seal-archive", help="首次登记归档决策的文件指纹；之后 check 校验归档内容未被改写")
     q = sub.add_parser("init", help="复制为新项目，不覆盖现有目录")
     q.add_argument("--target", required=True)
     q.add_argument("--project-id", required=True)
@@ -153,6 +154,8 @@ def main(argv=None):
                           "index": str(catalog.state / "index.json"), "viewer": str(viewer)}
             elif command == "checkpoint":
                 result = catalog.checkpoint(args.module, args.evidence, args.actor)
+            elif command == "seal-archive":
+                result = catalog.seal_archive()
             elif command == "init":
                 result = initialize(catalog, args.target, args.project_id, args.name)
             elif command == "export":

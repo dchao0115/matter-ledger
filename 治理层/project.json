@@ -1,6 +1,6 @@
 {
   "project_id": "demo",
-  "project_name": "示例项目",
+  "project_name": "MatterLedger 模板项目",
   "docs_root": "../文档层",
   "code_root": "../代码层",
   "registry": "ontology.json",
@@ -9,5 +9,17 @@
   "template_dirs": [
     "模板"
   ],
-  "external_uris": []
+  "doc_budgets": {
+    "project_chars": 2600,
+    "module_chars": 1600,
+    "rule_chars": 6000
+  },
+  "external_uris": [
+    "note://ontology-computable-l3-rules-proposal",
+    "note://ontology-computable-packaging-entry",
+    "note://ontology-delivery-building-guide",
+    "note://ontology-l3-building-guide",
+    "note://本体论项目目录结构规范",
+    "solution://agent-friendly-cli-interface-layer"
+  ]
 }

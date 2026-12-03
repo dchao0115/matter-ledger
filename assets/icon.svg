@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .bg { fill: #1F2933; }
+      .paper { fill: #F7F5F0; }
+      .line { stroke: #B9B2A4; stroke-width: 3; }
+      .accent { fill: #2F6F5E; }
+      .warm { fill: #D97706; }
+      .label { font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", sans-serif; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="512" height="512" rx="112"/>
+
+  <!-- ledger book -->
+  <g transform="translate(96,132)">
+    <rect x="0" y="0" width="220" height="260" rx="18" fill="#F7F5F0"/>
+    <rect x="18" y="18" width="184" height="224" rx="10" fill="#FFFFFF" stroke="#D9D4C8" stroke-width="2"/>
+    <rect x="36" y="54" width="148" height="14" rx="7" fill="#2F6F5E"/>
+    <rect x="36" y="86" width="112" height="10" rx="5" fill="#D9D4C8"/>
+    <rect x="36" y="110" width="132" height="10" rx="5" fill="#D9D4C8"/>
+    <rect x="36" y="134" width="96" height="10" rx="5" fill="#D9D4C8"/>
+    <rect x="36" y="170" width="148" height="10" rx="5" fill="#E6E0D4"/>
+    <rect x="36" y="194" width="120" height="10" rx="5" fill="#E6E0D4"/>
+    <path d="M0 36 Q-18 36 -18 54 L-18 242 Q-18 260 0 260" fill="none" stroke="#2F6F5E" stroke-width="8"/>
+  </g>
+
+  <!-- nodes -->
+  <g>
+    <line x1="360" y1="190" x2="318" y2="250" stroke="#5B6770" stroke-width="3"/>
+    <line x1="360" y1="190" x2="414" y2="248" stroke="#5B6770" stroke-width="3"/>
+    <line x1="360" y1="190" x2="360" y2="300" stroke="#5B6770" stroke-width="3"/>
+    <line x1="318" y1="250" x2="360" y2="300" stroke="#5B6770" stroke-width="3"/>
+    <line x1="414" y1="248" x2="360" y2="300" stroke="#5B6770" stroke-width="3"/>
+    <circle cx="360" cy="190" r="26" fill="#2F6F5E"/>
+    <circle cx="318" cy="250" r="20" fill="#D97706"/>
+    <circle cx="414" cy="248" r="20" fill="#D97706"/>
+    <circle cx="360" cy="300" r="22" fill="#F7F5F0" stroke="#2F6F5E" stroke-width="4"/>
+  </g>
+
+  <text x="256" y="438" text-anchor="middle" font-size="36" fill="#F7F5F0" font-weight="800" class="label">MatterLedger</text>
+</svg>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MatterLedger 视图示意</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --ink: #1f2933;
+      --muted: #5b6770;
+      --line: #d9d4c8;
+      --accent: #2f6f5e;
+      --warm: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans CJK JP", sans-serif;
+    }
+    .wrap { width: 1200px; height: 800px; padding: 40px 48px; }
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .mark {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--ink);
+      color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 18px;
+    }
+    .title { font-size: 26px; font-weight: 800; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .pill {
+      border: 1px solid var(--accent); color: var(--accent); background: #e7f0ec;
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .grid { display: grid; grid-template-columns: 1.1fr 2.2fr; gap: 24px; margin-top: 32px; }
+    .card {
+      background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 22px;
+    }
+    .card h2 { font-size: 18px; margin: 0 0 14px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 10px; color: var(--muted); font-size: 14px;
+    }
+    .nav-item.active { background: #e7f0ec; color: var(--accent); font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .table { width: 100%; border-collapse: collapse; }
+    .table th {
+      text-align: left; font-size: 12px; color: var(--muted); font-weight: 700;
+      padding: 10px 12px; border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .04em;
+    }
+    .table td { padding: 14px 12px; border-bottom: 1px solid #eee9df; font-size: 14px; }
+    .bar { height: 10px; border-radius: 5px; background: #d9d4c8; }
+    .bar.green { background: #2f6f5e; opacity: .8; }
+    .bar.warm { background: #d97706; opacity: .8; }
+    .tag {
+      display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 12px;
+      background: #fbf1e3; color: #9a5b05; border: 1px solid #f0d3a8;
+    }
+    .tag.green { background: #e7f0ec; color: #2f6f5e; border-color: #b9d6cb; }
+    .foot {
+      margin-top: 26px; color: var(--muted); font-size: 13px; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .schema { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line); background: #fbf8f1; border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="mark">ML</div>
+        <div>
+          <div class="title">MatterLedger · 市场情报库</div>
+          <div class="sub">示意界面 · 不含真实数据 · 视图可随时调整</div>
+        </div>
+      </div>
+      <div class="pill">文档层 + 本体层 + 视图层</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>看什么</h2>
+        <div class="nav-item active"><span>公司</span><span class="dot"></span></div>
+        <div class="nav-item"><span>合同</span><span>›</span></div>
+        <div class="nav-item"><span>合同行</span><span>›</span></div>
+        <div class="nav-item"><span>会议</span><span>›</span></div>
+        <div class="nav-item"><span>画像快照</span><span>›</span></div>
+        <div style="margin-top:18px" class="schema">
+          <span class="chip">Company</span>
+          <span class="chip">Contract</span>
+          <span class="chip">LineItem</span>
+          <span class="chip">Interaction</span>
+          <span class="chip">Profile</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>公司视图</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>对象</th>
+              <th>关系</th>
+              <th>原文</th>
+              <th>标签</th>
+              <th>校验</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Company A</strong><br><span style="color:var(--muted);font-size:12px">公司主档</span></td>
+              <td>母公司 / 子公司</td>
+              <td><div class="bar green" style="width:82%"></div></td>
+              <td><span class="tag green">explicit</span></td>
+              <td><span class="tag green">pass</span></td>
+            </tr>
+            <tr>
+              <td><strong>Contract 01</strong><br><span style="color:var(--muted);font-size:12px">合同</span></td>
+              <td>甲方 / 乙方</td>
+              <td><div class="bar" style="width:64%"></div></td>
+              <td><span class="tag">inferred</span></td>
+              <td><span class="tag green">pass</span></td>
+            </tr>
+            <tr>
+              <td><strong>LineItem 01</strong><br><span style="color:var(--muted);font-size:12px">合同行</span></td>
+              <td>价格 / 币种 / 口径</td>
+              <td><div class="bar warm" style="width:72%"></div></td>
+              <td><span class="tag">inferred</span></td>
+              <td><span class="tag">review</span></td>
+            </tr>
+            <tr>
+              <td><strong>Interaction 01</strong><br><span style="color:var(--muted);font-size:12px">会议</span></td>
+              <td>挂公司</td>
+              <td><div class="bar" style="width:58%"></div></td>
+              <td><span class="tag green">explicit</span></td>
+              <td><span class="tag green">pass</span></td>
+            </tr>
+            <tr>
+              <td><strong>Profile 01</strong><br><span style="color:var(--muted);font-size:12px">画像快照</span></td>
+              <td>as_of</td>
+              <td><div class="bar" style="width:46%"></div></td>
+              <td><span class="tag">inferred</span></td>
+              <td><span class="tag green">pass</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="foot">
+          <span>原文层不可变 · 标签层可叠加 · 事实与推断分开</span>
+          <span style="color:var(--accent);font-weight:700">改视图，不改材料</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

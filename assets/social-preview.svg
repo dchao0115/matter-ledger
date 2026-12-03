@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="630" viewBox="0 0 1280 630">
+  <defs>
+    <style>
+      .bg { fill: #F7F5F0; }
+      .ink { fill: #1F2933; }
+      .muted { fill: #5B6770; }
+      .accent { fill: #2F6F5E; }
+      .warm { fill: #D97706; }
+      .card { fill: #FFFFFF; stroke: #D9D4C8; stroke-width: 2; }
+      .panel { fill: #FFFFFF; stroke: #D9D4C8; stroke-width: 2; }
+      .line { stroke: #B9B2A4; stroke-width: 2; fill: none; }
+      .arrow { stroke: #2F6F5E; stroke-width: 4; fill: none; marker-end: url(#arrowhead); }
+      .node { fill: #FFFFFF; stroke: #2F6F5E; stroke-width: 3; }
+      .node2 { fill: #FFFFFF; stroke: #D97706; stroke-width: 3; }
+      .label { font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", monospace; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2F6F5E"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="630"/>
+  <g opacity="0.35">
+    <path d="M0 90 H1280 M0 180 H1280 M0 270 H1280 M0 360 H1280 M0 450 H1280 M0 540 H1280" stroke="#E6E0D4" stroke-width="1"/>
+    <path d="M80 0 V630 M240 0 V630 M400 0 V630 M560 0 V630 M720 0 V630 M880 0 V630 M1040 0 V630 M1200 0 V630" stroke="#E6E0D4" stroke-width="1"/>
+  </g>
+
+  <g class="label">
+    <rect x="60" y="46" width="150" height="34" rx="17" fill="#E7F0EC" stroke="#2F6F5E" stroke-width="1.5"/>
+    <text x="82" y="69" font-size="16" fill="#2F6F5E" font-weight="700">MatterLedger</text>
+
+    <text x="60" y="128" font-size="44" fill="#1F2933" font-weight="800">散落材料 → 可查结构 → 一页视图</text>
+    <text x="60" y="168" font-size="22" fill="#5B6770">文档层给人读 · 本体层给 AI 查 · 视图层随问题而变</text>
+  </g>
+
+  <!-- Panel 1: Materials -->
+  <g>
+    <rect class="panel" x="60" y="210" width="340" height="300" rx="18"/>
+    <text x="86" y="250" font-size="22" font-weight="800" fill="#1F2933" class="label">材料</text>
+    <text x="86" y="278" font-size="15" fill="#5B6770" class="label">合同 / 会议 / 项目记录</text>
+
+    <g transform="translate(96,310)">
+      <rect x="0" y="0" width="120" height="150" rx="10" fill="#FBF8F1" stroke="#D9D4C8" stroke-width="2" transform="rotate(-6 60 75)"/>
+      <rect x="18" y="10" width="120" height="150" rx="10" fill="#FFFFFF" stroke="#D9D4C8" stroke-width="2" transform="rotate(3 78 85)"/>
+      <rect x="36" y="22" width="120" height="150" rx="10" fill="#FFFFFF" stroke="#D9D4C8" stroke-width="2"/>
+      <text x="54" y="58" font-size="15" fill="#1F2933" font-weight="700" class="label">合同</text>
+      <rect x="54" y="74" width="78" height="7" rx="3.5" fill="#E6E0D4"/>
+      <rect x="54" y="90" width="64" height="7" rx="3.5" fill="#E6E0D4"/>
+      <rect x="54" y="106" width="72" height="7" rx="3.5" fill="#E6E0D4"/>
+      <text x="54" y="146" font-size="13" fill="#5B6770" class="label">原文 · 页码 · 批次</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path class="arrow" d="M410 360 H455"/>
+
+  <!-- Panel 2: Ontology -->
+  <g>
+    <rect class="panel" x="470" y="210" width="340" height="300" rx="18"/>
+    <text x="496" y="250" font-size="22" font-weight="800" fill="#1F2933" class="label">对象与关系</text>
+    <text x="496" y="278" font-size="15" fill="#5B6770" class="label">Ontology · 可查询的关系</text>
+
+    <!-- nodes -->
+    <line x1="640" y1="360" x2="570" y2="320" stroke="#B9B2A4" stroke-width="2"/>
+    <line x1="640" y1="360" x2="710" y2="320" stroke="#B9B2A4" stroke-width="2"/>
+    <line x1="640" y1="360" x2="550" y2="420" stroke="#B9B2A4" stroke-width="2"/>
+    <line x1="640" y1="360" x2="730" y2="420" stroke="#B9B2A4" stroke-width="2"/>
+    <line x1="640" y1="360" x2="640" y2="445" stroke="#B9B2A4" stroke-width="2"/>
+
+    <circle class="node" cx="640" cy="360" r="42"/>
+    <text x="610" y="358" font-size="13" fill="#1F2933" font-weight="700" class="label">Company</text>
+    <text x="618" y="376" font-size="11" fill="#5B6770" class="label">公司</text>
+
+    <rect class="node2" x="525" y="294" width="88" height="40" rx="12"/>
+    <text x="541" y="319" font-size="13" fill="#1F2933" font-weight="700" class="label">Contract</text>
+
+    <rect class="node2" x="665" y="294" width="88" height="40" rx="12"/>
+    <text x="678" y="319" font-size="13" fill="#1F2933" font-weight="700" class="label">LineItem</text>
+
+    <rect class="node2" x="500" y="400" width="100" height="40" rx="12"/>
+    <text x="514" y="425" font-size="13" fill="#1F2933" font-weight="700" class="label">Interaction</text>
+
+    <rect class="node2" x="682" y="400" width="100" height="40" rx="12"/>
+    <text x="694" y="425" font-size="13" fill="#1F2933" font-weight="700" class="label">Profile</text>
+
+    <rect class="node2" x="600" y="445" width="80" height="36" rx="12"/>
+    <text x="614" y="468" font-size="13" fill="#1F2933" font-weight="700" class="label">Tags</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path class="arrow" d="M820 360 H865"/>
+
+  <!-- Panel 3: View -->
+  <g>
+    <rect class="panel" x="880" y="210" width="340" height="300" rx="18"/>
+    <text x="906" y="250" font-size="22" font-weight="800" fill="#1F2933" class="label">一页视图</text>
+    <text x="906" y="278" font-size="15" fill="#5B6770" class="label">HTML · 随时可调</text>
+
+    <rect x="906" y="300" width="288" height="180" rx="10" fill="#FBF8F1" stroke="#D9D4C8" stroke-width="2"/>
+    <rect x="906" y="300" width="288" height="28" rx="10" fill="#E7F0EC"/>
+    <circle cx="924" cy="314" r="5" fill="#D97706"/>
+    <circle cx="940" cy="314" r="5" fill="#2F6F5E"/>
+    <circle cx="956" cy="314" r="5" fill="#B9B2A4"/>
+    <text x="976" y="319" font-size="12" fill="#5B6770" class="mono">matter-ledger/view</text>
+
+    <rect x="922" y="344" width="256" height="26" rx="6" fill="#FFFFFF" stroke="#E6E0D4"/>
+    <rect x="932" y="352" width="90" height="10" rx="5" fill="#2F6F5E" opacity="0.8"/>
+    <rect x="922" y="380" width="256" height="22" rx="6" fill="#FFFFFF" stroke="#E6E0D4"/>
+    <rect x="932" y="386" width="120" height="10" rx="5" fill="#D9D4C8"/>
+    <rect x="922" y="410" width="256" height="22" rx="6" fill="#FFFFFF" stroke="#E6E0D4"/>
+    <rect x="932" y="416" width="100" height="10" rx="5" fill="#D9D4C8"/>
+    <rect x="922" y="440" width="256" height="22" rx="6" fill="#FFFFFF" stroke="#E6E0D4"/>
+    <rect x="932" y="446" width="140" height="10" rx="5" fill="#D9D4C8"/>
+
+    <text x="922" y="492" font-size="12" fill="#5B6770" class="label">改视图，不改材料 · 材料变了，视图重生成</text>
+  </g>
+
+  <g class="label">
+    <text x="60" y="570" font-size="16" fill="#5B6770">给人类的故事 · 给 Agent 的本体与可计算变形轨迹</text>
+    <text x="60" y="600" font-size="15" fill="#2F6F5E" font-weight="700" class="mono">github.com/dchao0115/matter-ledger</text>
+  </g>
+</svg>

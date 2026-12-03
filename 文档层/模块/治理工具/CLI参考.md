@@ -3,7 +3,7 @@ name: "CLI 使用与启动说明"
 uri: "doc://demo/cli-reference"
 type: "document"
 created: "2026-10-04"
-updated: "2026-10-11"
+updated: "2026-11-29"
 status: "active"
 project: "project://demo"
 related: ["module://demo/docgov","doc://demo/tool-verification","doc://demo/ontology"]
@@ -52,6 +52,7 @@ python "代码层/packages/governance/docgov/docgov.py" --config "治理层/proj
 | check --logic | 结构检查后执行规则层的 L3 业务规则，结果放在 logic 字段；可与 --strict 同用；只读 |
 | index | 重建治理 state/index.json，并生成注册表视图 state/viewer/registry.html |
 | checkpoint 模块URI --evidence 验证URI --actor 实际核对者 | 实际核对完成后写 state/checkpoints.json（当前值）并追加 state/checkpoints.jsonl（历史，带 seq 与时间） |
+| seal-archive | 首次登记归档决策的文件指纹；已有指纹只校验不覆盖，之后 check 发现归档内容变化即报错 |
 | init --target 新目录 --project-id 小写ID --name 中文名称 | 复制为新项目，不覆盖既有目录、不复制旧 state |
 | export --target 输出目录 [--bundle-name 名称] [--bundle-version 版本] [--omit URI ...] [--omit-note 理由] [--include-code] | 导出交付单元：manifest + 对象 + 核对历史 + 文件，输出 `.docgov.tar.gz` |
 | import --archive 包路径 --target 新目录 | 导入交付单元到新的项目位置，校验 bundle_hash 与每个文件指纹，恢复文件并写 import-receipt.json |
@@ -64,6 +65,18 @@ python "代码层/packages/governance/docgov/docgov.py" --config "治理层/proj
 ```
 
 actor 是实际执行者的标记，不具备身份认证功能，不能冒充用户批准。
+
+## 归档封存
+
+归档决策默认只靠规则约定“不要改”，工具无法发现改写。v4.1 增加 seal-archive：首次运行把每份归档决策的文件指纹写入 state/archive-manifest.json；之后 check 比对指纹，内容变化即报错。已有指纹不会被覆盖，冲突项需恢复原文件或另写说明。封存只证明归档内容未被改写，不证明内容正确。
+
+```powershell
+python "代码层/packages/governance/docgov/docgov.py" --config "治理层/project.json" seal-archive
+```
+
+## 写作与决策提示
+
+check 还会给出三类 warning，不阻断退出码：项目主记录、模块主记录和规则文档超过字数预算；决策缺少“替代情况”或拒绝决策缺少“拒绝原因”；正文相对 Markdown 链接找不到目标。warning 是提醒先移动、压缩或补登记，不等于结构失败。
 
 ## 逻辑检查
 
@@ -123,7 +136,7 @@ python "代码层/packages/governance/docgov/docgov.py" --config "治理层/proj
 
 硬约束：活动模块的验证文档与项目主记录不可省略，省略即导出失败。导入端只恢复记录与文件，不执行代码、不恢复凭据。
 
-**省略声明写法（命令级）**：`--omit <对象 URI>` 必配 `--omit-note <理由>`，缺理由视为未声明（导出直接失败）。不得省略清单：活动模块的验证文档、项目主记录。三判据的验收标准见本包的交付单元验收说明。
+**省略声明写法（命令级）**：`--omit <对象 URI>` 必配 `--omit-note <理由>`，缺理由视为未声明（导出直接失败）。不得省略清单：活动模块的验证文档、项目主记录。三判据的验收标准见 `note://ontology-delivery-building-guide` §6（交付单元五项验收）。
 
 ```powershell
 # 导出完整包

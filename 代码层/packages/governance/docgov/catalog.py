@@ -153,6 +153,7 @@ class Catalog:
                 if "{{" in match[2]:
                     raise ValueError("正式文档仍含未填写模板标记")
                 meta.update(path=str(path), body=match[2].strip(), root="docs")
+                self._check_budget(meta)
                 self._add(meta)
             except (ValueError, yaml.YAMLError, UnicodeError) as exc:
                 self.error(f"{path.name}：{exc}")
@@ -210,6 +211,14 @@ class Catalog:
                 for heading in headings:
                     if heading not in obj.get("body", "").splitlines():
                         self.error(f"决策缺少 {heading}：{uri}")
+                if "## 替代情况" not in obj.get("body", "").splitlines():
+                    self.warnings.append(f"决策缺少 ## 替代情况，建议登记完整替代、部分替代或无替代：{uri}")
+                if obj["status"] == "rejected" and "## 拒绝原因" not in obj.get("body", "").splitlines():
+                    self.warnings.append(f"拒绝决策缺少 ## 拒绝原因，建议一句话写清为什么不做：{uri}")
+                if obj["status"] == "implemented" and any(
+                        heading in obj.get("body", "").splitlines()
+                        for heading in ("## 提案与验收", "## 计划", "## 迁移计划")):
+                    self.warnings.append(f"已实施决策仍含提案时态标题，建议改为 ## 决定与后果 并写实际状态：{uri}")
             if obj["type"] == "code" and not Path(obj["path"]).exists():
                 if obj.get("status") == "planned":
                     self.warnings.append(f"计划中的代码资产尚未创建：{uri}")
@@ -236,7 +245,60 @@ class Catalog:
             if any(relative == prefix or relative.startswith(prefix + "/") for prefix in allow):
                 continue
             self.error(f"代码层含独立文档：{relative}")
+        self._check_doc_links()
+        self._check_archive_manifest()
         self.errors = list(dict.fromkeys(self.errors))
+
+    def _check_budget(self, obj):
+        budgets = self.config.get("doc_budgets", {})
+        if obj["type"] == "project":
+            limit = budgets.get("project_chars", 2600)
+            label = "项目主记录"
+        elif obj["type"] == "module":
+            limit = budgets.get("module_chars", 1600)
+            label = "模块主记录"
+        elif obj["type"] == "document" and obj.get("kind") == "rule":
+            limit = budgets.get("rule_chars", 6000)
+            label = "规则文档"
+        else:
+            return
+        count = len(re.findall(r"[\u4e00-\u9fff]", obj.get("body", "")))
+        if count > limit:
+            self.warnings.append(
+                f"{label}正文中文字符 {count}，超过预算 {limit}：{obj['uri']}；先移动或压缩，不为凑字数删除必要约定")
+
+    def _check_doc_links(self):
+        for obj in self.objects.values():
+            if obj.get("root") != "docs" or obj.get("archived_at"):
+                continue
+            path = Path(obj["path"])
+            for target in re.findall(r"\]\(([^)\s]+)", obj.get("body", "")):
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target = target.split("#", 1)[0]
+                if not target or target.startswith("/"):
+                    continue
+                resolved = (path.parent / target).resolve()
+                if not resolved.exists():
+                    self.warnings.append(f"正文相对链接找不到目标：{obj['uri']} → {target}")
+
+    def _archive_manifest_path(self):
+        return self.state / "archive-manifest.json"
+
+    def _check_archive_manifest(self):
+        manifest = read_json(self._archive_manifest_path()) if self._archive_manifest_path().exists() else {}
+        for uri, obj in self.objects.items():
+            if obj["type"] != "decision" or not obj.get("archived_at"):
+                continue
+            record = manifest.get(uri)
+            if not record:
+                self.warnings.append(f"归档决策尚未封存，运行 seal-archive：{uri}")
+                continue
+            current = digest(Path(obj["path"]), self.skip)
+            if current != record.get("hash"):
+                self.error(f"归档决策内容已变化，归档应只读；如需纠正请另写说明：{uri}")
+        for uri in sorted(set(manifest) - set(self.objects)):
+            self.warnings.append(f"归档清单中的对象已不存在：{uri}")
 
     def _validate_links(self):
         for link in self.links:
@@ -361,3 +423,25 @@ class Catalog:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         return {"module": module, "evidence": evidence_uri, "seq": record["seq"],
                 "message": "已登记核对依据与指纹并追加历史；不代表工具已验证内容语义。"}
+
+    def seal_archive(self):
+        """首次登记归档决策的文件指纹；已有条目只校验，不覆盖。"""
+        manifest_path = self._archive_manifest_path()
+        manifest = read_json(manifest_path) if manifest_path.exists() else {}
+        sealed, kept, conflicts = [], [], []
+        for uri, obj in sorted(self.objects.items()):
+            if obj["type"] != "decision" or not obj.get("archived_at"):
+                continue
+            current = digest(Path(obj["path"]), self.skip)
+            record = manifest.get(uri)
+            if record is None:
+                manifest[uri] = {"hash": current, "archived_at": obj["archived_at"]}
+                sealed.append(uri)
+            elif record.get("hash") != current:
+                conflicts.append(uri)
+            else:
+                kept.append(uri)
+        if sealed:
+            write_json(manifest_path, manifest)
+        return {"sealed": sealed, "already_sealed": kept, "conflicts": conflicts,
+                "message": "只登记尚未封存的归档决策；已有指纹不被覆盖。冲突项需恢复原文件或另写说明。"}

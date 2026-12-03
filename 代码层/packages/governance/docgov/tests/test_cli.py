@@ -182,6 +182,52 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(result["history"][0]["uri"], "decision://test/old")
         self.assertEqual(self.cli("index")[0], 0)
 
+    def test_archive_seal_detects_rewrite(self):
+        path = self.document("archived.md", "decision://test/old", "decision",
+                             "## 问题\n测试。\n## 真实备选\n测试。\n## 决定与后果\n测试。",
+                             status="implemented", archived_at="2026-10-04",
+                             links=[{"type": "affects", "target": "module://test/m"}])
+        code, output = self.cli("check")
+        self.assertEqual(code, 0)
+        self.assertTrue(any("尚未封存" in item for item in output["warnings"]))
+        code, output = self.cli("seal-archive")
+        self.assertEqual(code, 0)
+        self.assertEqual(output["sealed"], ["decision://test/old"])
+        code, output = self.cli("check")
+        self.assertEqual(code, 0)
+        self.assertFalse(any("尚未封存" in item for item in output["warnings"]))
+        with path.open("a", encoding="utf-8") as file:
+            file.write("归档后被改写。\n")
+        code, output = self.cli("check")
+        self.assertEqual(code, 2)
+        self.assertTrue(any("归档决策内容已变化" in item for item in output["errors"]))
+
+    def test_decision_alternative_and_rejection_are_warnings(self):
+        self.document("plain.md", "decision://test/plain", "decision",
+                      "## 问题\n测试。\n## 真实备选\n测试。\n## 决定与后果\n测试。", status="implemented",
+                      links=[{"type": "affects", "target": "module://test/m"}])
+        self.document("rejected.md", "decision://test/rejected", "decision",
+                      "## 问题\n测试。\n## 真实备选\n测试。\n## 提案与验收\n测试。", status="rejected",
+                      links=[{"type": "affects", "target": "module://test/m"}])
+        code, output = self.cli("check")
+        self.assertEqual(code, 0)
+        self.assertTrue(any("替代情况" in item for item in output["warnings"]))
+        self.assertTrue(any("拒绝原因" in item for item in output["warnings"]))
+
+    def test_doc_budget_warns_without_blocking(self):
+        body = "## 职责\n" + "测试内容。" * 500 + "\n## 输入与输出\n测试。\n## 开发与验证\n测试。\n## 关联资料\n测试。"
+        self.document("big.md", "module://test/big", "module", body, status="planned")
+        code, output = self.cli("check")
+        self.assertEqual(code, 0)
+        self.assertTrue(any("超过预算" in item for item in output["warnings"]))
+
+    def test_relative_markdown_link_warns(self):
+        self.document("links.md", "doc://test/links", "document", "见 [目标](missing.md)。", kind="reference",
+                      links=[{"type": "describes", "target": "module://test/m"}])
+        code, output = self.cli("check")
+        self.assertEqual(code, 0)
+        self.assertTrue(any("相对链接找不到目标" in item for item in output["warnings"]))
+
     def test_invalid_evidence_cannot_checkpoint(self):
         with self.assertRaisesRegex(ValueError, "verification"):
             self.catalog().checkpoint("module://test/m", "doc://test/rules", "agent:test")

@@ -4,6 +4,7 @@ import copy
 import hashlib
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -284,7 +285,8 @@ class LogicTests(unittest.TestCase):
         self.decision("stuck", "proposed", PROPOSED, created="2026-01-01", updated="2026-01-01")
         [item] = [v for v in self.logic()[1]["business_state"]["violations"] if v["rule"] == "RULE-DECISION-004"]
         self.assertEqual((item["object"], item["severity"]), ("decision://test/stuck", "reminder"))
-        self.decision("stuck", "proposed", PROPOSED)
+        today = date.today().isoformat()
+        self.decision("stuck", "proposed", PROPOSED, created=today, updated=today)
         found = [v for v in self.logic()[1]["business_state"]["violations"] if v["rule"] == "RULE-DECISION-004"]
         self.assertEqual(found, [])
 
